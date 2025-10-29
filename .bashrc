@@ -1,13 +1,7 @@
-#
-# ~/.bashrc
-#
 
-# If not running interactively, don't do anything
-[[ $- != *i* ]] && return
+if [ -d "${HOME}${PWD}/.bashrc.d" ]; then
+    for file in ${HOME}${PWD}/.bashrc.d/*.sh; do
+	echo file
+    done
+fi
 
-alias vi="nvim"
-alias vic="vi ~/.config/nvim/init.vim"
-alias la="ll -aG"
-
-export PATH=$PATH:$HOME/.local/bin
-export PATH=$PATH:$HOME/Tools/podman
